@@ -21,3 +21,13 @@ steps:
 - script: |
     zip -r pythonapp.zip .
   displayName: 'Create ZIP Artifact'
+- task: CopyFiles@2
+  inputs:
+    Contents: '**/*.zip'
+    TargetFolder: '$(build.artifactstagingdirectory)'
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+    ArtifactName: 'python'
+    publishLocation: 'Container'
+
